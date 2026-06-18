@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>back number Official Site</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ヘッダーナビゲーション -->
+    <header>
+        <div class="logo">back number offical site</div>
+        
+        <!-- ハンバーガーメニューボタン -->
+        <button class="menu-toggle" aria-label="メニューを開く">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="#news">NEWS</a></li>
+                <li><a href="#popular">POPULAR</a></li>
+                <li><a href="#video">VIDEO</a></li>
+                <li><a href="#schedule">SCHEDULE</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- メインビジュアル -->
+    <section class="hero-parallax">
+        <div class="hero-video-container">
+            <video src="img/hero-bg.mp4.mov" autoplay loop muted playsinline class="hero-video"></video>
+        </div>
+        <div class="hero-text">
+            <h1>Grateful Yesterdays Tour 2026</h1>
+        </div>
+    </section>
+
+    <!-- ニュースセクション -->
+    <section id="news" class="container fade-in">
+        <h2>NEWS</h2>
+        <ul id="news-list" class="list-container"></ul>
+    </section>
+
+    <!-- 人気曲スライドショーセクション -->
+    <section id="popular" class="container fade-in">
+        <h2>POPULAR SONGS</h2>
+        <div class="slider-container">
+            <div id="slider-track" class="slider-track"></div>
+        </div>
+    </section>
+
+    <!-- ビデオセクション -->
+    <section id="video" class="container fade-in">
+        <h2>VIDEO</h2>
+        <div id="video-grid" class="grid-container"></div>
+    </section>
+
+    <!-- スケジュールセクション -->
+    <section id="schedule" class="container fade-in">
+        <h2>SCHEDULE</h2>
+        <ul id="schedule-list" class="list-container"></ul>
+    </section>
+
+    <!-- フッター（SNSリンクを追加） -->
+    <footer>
+        <div class="sns-links">
+            <a href="https://www.youtube.com/@backnumberchannel" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
+            <a href="https://x.com/backnumberstaff" target="_blank" rel="noopener noreferrer">X (TWITTER)</a>
+            <a href="https://www.instagram.com/back_number_official/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+            <a href="https://www.tiktok.com/@back_number_official" target="_blank" rel="noopener noreferrer">TIKTOK</a>
+        </div>
+        <p>&copy; 2026 id ENTERTAINMENT. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

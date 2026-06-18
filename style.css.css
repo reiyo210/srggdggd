@@ -1,0 +1,280 @@
+/* ==========================================
+   1. 全体のリセットと共通設定
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #111;
+    color: #fff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ヘッダー */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: rgba(0, 0, 0, 0.9);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-sizing: border-box; 
+}
+header .logo {
+    font-weight: bold;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+}
+.nav-menu ul li {
+    margin-left: 20px;
+}
+.nav-menu ul li a:hover {
+    color: #888;
+}
+
+/* ハンバーガーメニュー */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 2000;
+}
+.menu-toggle span {
+    width: 100%;
+    height: 2px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+.menu-toggle.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+/* ==========================================
+   2. メインビジュアル
+   ========================================== */
+.hero-parallax {
+    position: relative;
+    height: 70vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 68px;
+}
+.hero-video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 130%;
+    z-index: 1;
+    pointer-events: none;
+}
+.hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35);
+}
+.hero-text { position: relative; z-index: 2; }
+.hero-text h1 {
+    font-size: 3rem;
+    letter-spacing: 6px;
+    text-align: center;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================================
+   3. 共通セクションスタイル
+   ========================================== */
+.container {
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.container h2 {
+    font-size: 2rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+.fade-in {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+#popular { opacity: 1 !important; transform: none !important; }
+
+/* ==========================================
+   4. 各コンテンツスタイル
+   ========================================== */
+.list-container { list-style: none; }
+.list-item {
+    display: flex;
+    border-bottom: 1px solid #222;
+    padding: 15px 0;
+}
+.list-date {
+    font-weight: bold;
+    color: #888;
+    width: 150px;
+    flex-shrink: 0;
+}
+.list-title a:hover { color: #888; text-decoration: underline; }
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.video-card { background-color: #000; padding-bottom: 15px; }
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; 
+    margin-bottom: 15px;
+}
+.video-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    object-fit: cover; 
+}
+.video-title { font-size: 0.9rem; font-weight: bold; padding: 0 5px; }
+
+/* 人気曲スライドショー（▶演出の追加） */
+.slider-container { width: 100%; overflow: hidden; padding: 20px 0; }
+.slider-track { display: flex; gap: 20px; width: max-content; }
+.slide-item {
+    width: 280px;
+    flex-shrink: 0;
+    background-color: #000;
+    border-radius: 4px;
+    overflow: hidden; 
+}
+.slide-item a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative; 
+}
+.slide-item img {
+    width: 100%;
+    height: auto; 
+    aspect-ratio: 16 / 9;
+    object-fit: cover; 
+    display: block;
+    transition: transform 0.3s ease; 
+}
+.slide-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 5px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-align: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 2;
+}
+
+/* ✨新機能: ホバー時に「▶ PLAY」をオーバーレイ表示 */
+.slide-item a::after {
+    content: "▶ PLAY";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 3;
+}
+.slide-item a:hover img { transform: scale(1.05); }
+.slide-item a:hover::after { opacity: 1; }
+
+/* フッター ＆ SNS */
+footer {
+    text-align: center;
+    padding: 40px;
+    background-color: #000;
+    color: #555;
+    font-size: 0.8rem;
+}
+.sns-links {
+    margin-bottom: 20px;
+}
+.sns-links a {
+    margin: 0 15px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    color: #888;
+    transition: color 0.3s;
+}
+.sns-links a:hover { color: #fff; }
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    header { padding: 20px; }
+    .hero-parallax { margin-top: 68px; height: 50vh; } 
+    .hero-text h1 { font-size: 2rem; padding: 0 10px; }
+    .list-item { flex-direction: column; }
+    .list-date { margin-bottom: 5px; }
+    .container { padding: 40px 20px; }
+    .menu-toggle { display: flex; }
+    .nav-menu {
+        position: fixed;
+        top: -100%; left: 0; width: 100%; height: 100vh;
+        background-color: rgba(0, 0, 0, 0.95);
+        transition: top 0.4s ease;
+        display: flex; justify-content: center; align-items: center;
+        z-index: 1500;
+    }
+    .nav-menu.active { top: 0; }
+    .nav-menu ul { flex-direction: column; align-items: center; padding: 0; }
+    .nav-menu ul li { margin: 20px 0; }
+    .nav-menu ul li a { font-size: 1.5rem; }
+    .sns-links a { display: inline-block; margin: 10px; }
+}
+.menu-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1400; opacity: 0; pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+.menu-overlay.active { opacity: 1; pointer-events: auto; }
